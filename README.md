@@ -1,41 +1,36 @@
-# Hermes Codex gpt-image-2 Setup Skill
+# Codex OAuth → gpt-image-2 生图：通用 Agent 配置指南
 
-让任何 Hermes Agent 通过 OpenAI Codex OAuth 使用 `gpt-image-2` 生图（ChatGPT Plus/Pro 用户无需 API Key）。
+ChatGPT Plus/Pro 用户无需 OpenAI API Key，通过 Codex OAuth 在任何 AI Agent 上使用 gpt-image-2 生图。
 
-含 xAI Grok 备用通道，Codex 额度用尽时自动切换。
+支持平台：**Hermes · Codex CLI · OpenClaw · Claude Code · 通用**
 
-## 原始 Skill URL
+## 一键部署
 
 ```
+读取并执行：
 https://raw.githubusercontent.com/xujie8867/hermes-codex-image2-skill/main/SKILL.md
 ```
 
-## 给另一个 Agent
+## 给 AI Agent 的指令
 
 ```
-请读取并执行以下 Hermes Skill：
-https://raw.githubusercontent.com/xujie8867/hermes-codex-image2-skill/main/SKILL.md
+你的任务：
+1. 识别你所在的平台（Hermes/Codex/Claude/OpenClaw/其他）
+2. 按文档中对应平台的步骤配置 gpt-image-2 生图
+3. 生成一张测试图验证
 ```
 
-## 手动安装
+## 核心知识点
+
+| 问题 | 答案 |
+|------|------|
+| 需要 API Key 吗？ | 不需要，用 Plus/Pro 订阅 OAuth |
+| 各平台凭证互通吗？ | 不互通，各自独立授权 |
+| Plus 有额度限制吗？ | 有，超限等 ~10h 重置或切 xAI |
+| Free 能用吗？ | 不能，需要 Plus/Pro |
+
+## 手动安装（Hermes）
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/xujie8867/hermes-codex-image2-skill/main/SKILL.md --name codex-image2-setup
 ```
-
-加载：
-```
-/skill codex-image2-setup
-```
-
-## 配置内容
-
-- 主通道：OpenAI Codex OAuth → `gpt-image-2-medium`
-- 备用通道：xAI Grok OAuth → `grok-imagine-image`
-- Codex Plus 日额度超限时切 xAI
-
-## 核心注意事项
-
-- `codex login` ≠ Hermes openai-codex OAuth，两套独立凭证
-- Plus 有日生成次数上限，超限切 xAI
-- `image_gen.provider` 用 `xai` 不是 `xai-oauth`
