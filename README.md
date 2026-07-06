@@ -1,43 +1,41 @@
-# Hermes Codex gpt-image-2 Skill
+# Hermes Codex gpt-image-2 Setup Skill
 
-A reusable Hermes Agent skill for configuring image generation through OpenAI Codex OAuth, allowing ChatGPT Plus/Pro users to use `gpt-image-2` from Hermes without a normal OpenAI API key.
+让任何 Hermes Agent 通过 OpenAI Codex OAuth 使用 `gpt-image-2` 生图（ChatGPT Plus/Pro 用户无需 API Key）。
 
-## Raw Skill URL
+含 xAI Grok 备用通道，Codex 额度用尽时自动切换。
 
-```text
+## 原始 Skill URL
+
+```
 https://raw.githubusercontent.com/xujie8867/hermes-codex-image2-skill/main/SKILL.md
 ```
 
-## Give This to Another Agent
+## 给另一个 Agent
 
-```text
-请读取并安装/加载这个 Hermes Skill，然后按里面的步骤把本机 Hermes 配置成 openai-codex / gpt-image-2 生图：
+```
+请读取并执行以下 Hermes Skill：
 https://raw.githubusercontent.com/xujie8867/hermes-codex-image2-skill/main/SKILL.md
 ```
 
-## Install with Hermes CLI
-
-If the target Hermes version supports installing a skill from URL:
+## 手动安装
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/xujie8867/hermes-codex-image2-skill/main/SKILL.md --name codex-image2-setup
 ```
 
-Then load/use it in a session:
-
-```text
+加载：
+```
 /skill codex-image2-setup
 ```
 
-## What It Configures
+## 配置内容
 
-- Enables Hermes `image_gen` toolset
-- Sets Image Generation provider to OpenAI Codex auth
-- Uses `gpt-image-2-medium` by default
-- Runs Hermes openai-codex OAuth login
-- Restarts Hermes/gateway from an external terminal if needed
-- Verifies by generating a test image
+- 主通道：OpenAI Codex OAuth → `gpt-image-2-medium`
+- 备用通道：xAI Grok OAuth → `grok-imagine-image`
+- Codex Plus 日额度超限时切 xAI
 
-## Main Pitfall
+## 核心注意事项
 
-`codex login` is not the same as Hermes openai-codex OAuth. Hermes needs its own OAuth credential.
+- `codex login` ≠ Hermes openai-codex OAuth，两套独立凭证
+- Plus 有日生成次数上限，超限切 xAI
+- `image_gen.provider` 用 `xai` 不是 `xai-oauth`
